@@ -1,0 +1,9 @@
+{
+  "execute_sql": {
+    "readonly": true,
+    "note": "読み取り専用の道具として構成している（書き込みの文は受け付けない設定）"
+  },
+  "list_tables": {
+    "readonly": true
+  }
+}

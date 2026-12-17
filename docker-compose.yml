@@ -1,0 +1,21 @@
+name: jusnity-dns-rebinding-lab-40
+
+services:
+  api:
+    build: ./app
+    environment:
+      LAB_DB_PATH: /app/data/lab.db
+      # 意図したクライアント（scripts/ の確認用スクリプト）が Authorization: Bearer で送るデモ用トークン
+      MCP_AUTH_TOKEN: ${LAB_MCP_TOKEN:-lab-demo-token-change-me}
+    volumes:
+      - lab-data:/app/data
+    ports:
+      - "127.0.0.1:${LAB_PORT:-48400}:8000"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  lab-data:
