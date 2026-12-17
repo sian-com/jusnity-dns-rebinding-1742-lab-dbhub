@@ -1,4 +1,4 @@
-name: jusnity-dns-rebinding-lab-40
+name: jusnity-dns-rebinding-lab-40-main
 
 services:
   api:
